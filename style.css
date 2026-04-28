@@ -1,0 +1,437 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+/* =========================
+   GENERAL
+========================= */
+body {
+    min-height: 100vh;
+    color: #222;
+    transition: 0.3s ease;
+}
+
+/* =========================
+   PAGE BACKGROUNDS
+========================= */
+
+/* Dashboard light mode = normal blue */
+body,
+body.light-mode {
+    background: #d9efff;
+}
+
+/* Login page = dark pink / dark purple */
+body.login-page {
+    background: #4a154b;
+}
+
+/* Register page = dark navy blue */
+body.register-page {
+    background: #082a63;
+}
+
+/* Dashboard dark mode = same old dark style */
+body.dark,
+body.dark-mode {
+    background: #2a1038;
+    color: #fff;
+}
+
+/* =========================
+   TOP NAV
+========================= */
+.top-nav {
+    width: 100%;
+    background: #0d47a1;
+    color: white;
+    padding: 15px 25px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-weight: bold;
+}
+
+body.dark .top-nav,
+body.dark-mode .top-nav {
+    background: #ff6ba6;
+    color: white;
+}
+
+.logout-btn {
+    text-decoration: none;
+    background: #0d47a1;
+    color: white;
+    padding: 10px 16px;
+    border-radius: 10px;
+    font-weight: bold;
+}
+
+body.dark .logout-btn,
+body.dark-mode .logout-btn {
+    background: #ff6ba6;
+}
+
+/* =========================
+   DASHBOARD LAYOUT
+========================= */
+.dashboard {
+    display: flex;
+    gap: 25px;
+    padding: 30px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.card {
+    background: rgba(255, 255, 255, 0.96);
+    border-radius: 18px;
+    padding: 25px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+    transition: 0.3s ease;
+}
+
+body.dark .card,
+body.dark-mode .card {
+    background: #3a184e;
+    color: white;
+    border: 2px solid #b38acb;
+}
+
+.main-card {
+    width: 430px;
+}
+
+.side-card {
+    width: 360px;
+}
+
+h1, h2 {
+    margin-bottom: 15px;
+    font-weight: bold;
+}
+
+.subtext {
+    margin: 12px 0 18px;
+    color: #4c4c4c;
+    line-height: 1.5;
+}
+
+body.dark .subtext,
+body.dark-mode .subtext {
+    color: #f7d7e8;
+}
+
+/* =========================
+   LABELS
+========================= */
+label {
+    display: block;
+    margin: 12px 0 8px;
+    font-weight: bold;
+}
+
+/* =========================
+   INPUTS
+========================= */
+input[type="number"],
+input[type="text"],
+input[type="email"],
+input[type="password"] {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #d8d8d8;
+    border-radius: 12px;
+    outline: none;
+    background: #fff;
+    color: #222;
+    transition: 0.3s ease;
+}
+
+body.dark input[type="number"],
+body.dark input[type="text"],
+body.dark input[type="email"],
+body.dark input[type="password"],
+body.dark-mode input[type="number"],
+body.dark-mode input[type="text"],
+body.dark-mode input[type="email"],
+body.dark-mode input[type="password"] {
+    background: #fffafc;
+    color: #222;
+    border: 1px solid #ff9bc3;
+}
+
+/* =========================
+   OPTIONS BOXES
+========================= */
+.options {
+    margin: 18px 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.options label {
+    margin: 0;
+    padding: 14px 16px;
+    border-radius: 12px;
+    background: #0d6efd;
+    color: white;
+    font-weight: normal;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.options label input {
+    width: auto;
+    margin: 0;
+}
+
+body.dark .options label,
+body.dark-mode .options label {
+    background: #ff7fb3;
+    color: white;
+}
+
+/* =========================
+   BUTTONS
+========================= */
+button,
+.logout-btn {
+    background: #0d6efd;
+    color: white;
+    border: none;
+    padding: 12px 16px;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: 0.3s ease;
+    font-weight: bold;
+}
+
+button:hover,
+.logout-btn:hover {
+    opacity: 0.92;
+}
+
+body.dark button,
+body.dark .logout-btn,
+body.dark-mode button,
+body.dark-mode .logout-btn {
+    background: #ff7fb3;
+    color: white;
+}
+
+.small-btn {
+    width: 90px;
+    margin-top: 0;
+}
+
+.danger-btn {
+    background: #ff6a6a;
+}
+
+body.dark .danger-btn,
+body.dark-mode .danger-btn {
+    background: #ff8db8;
+}
+
+.delete-btn {
+    margin-top: 8px;
+    padding: 8px 12px;
+    background: #ff6a6a;
+}
+
+body.dark .delete-btn,
+body.dark-mode .delete-btn {
+    background: #ff8db8;
+}
+
+/* =========================
+   RESULT BOX
+========================= */
+.result-box {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.strength-box {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 15px;
+    padding: 10px 0;
+    font-weight: bold;
+}
+
+/* =========================
+   ACTION BUTTONS
+========================= */
+.action-buttons {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 15px;
+}
+
+/* =========================
+   HISTORY
+========================= */
+.history-list {
+    list-style: none;
+    margin-top: 15px;
+    max-height: 320px;
+    overflow-y: auto;
+    padding-right: 6px;
+}
+
+.history-list li {
+    background: #f4f4f4;
+    margin-bottom: 12px;
+    padding: 12px;
+    border-radius: 12px;
+    line-height: 1.6;
+    word-break: break-word;
+    transition: 0.3s ease;
+}
+
+body.dark .history-list li,
+body.dark-mode .history-list li {
+    background: #4a245d;
+    color: white;
+}
+
+/* =========================
+   AUTH PAGES
+========================= */
+.auth-page {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    transition: 0.3s ease;
+}
+
+/* login page */
+body.login-page.auth-page,
+body.login-page {
+    background: #4a154b;
+}
+
+/* register page */
+body.register-page.auth-page,
+body.register-page {
+    background: #082a63;
+}
+
+/* auth card */
+.auth-box {
+    width: 100%;
+    max-width: 430px;
+    background: rgba(255, 255, 255, 0.95);
+    padding: 32px;
+    border-radius: 22px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.12);
+    transition: 0.3s ease;
+}
+
+/* auth text */
+.auth-box h2 {
+    text-align: center;
+    margin-bottom: 10px;
+    font-size: 24px;
+    color: #ff6ba6;
+}
+
+.auth-box .subtext {
+    text-align: center;
+    margin-bottom: 22px;
+    color: #ff8db8;
+}
+
+/* auth inputs */
+.auth-box input {
+    width: 100%;
+    padding: 14px;
+    margin-bottom: 16px;
+    border: 1px solid #e0d6dc;
+    border-radius: 12px;
+    outline: none;
+    background: #fff;
+    color: #333;
+    transition: 0.3s ease;
+}
+
+.auth-box input:focus {
+    border-color: #ff7fb3;
+    box-shadow: 0 0 0 3px rgba(255, 127, 179, 0.12);
+}
+
+/* auth buttons */
+.auth-box button,
+.auth-box .full-btn {
+    width: 100%;
+    background: #0d6efd;
+    color: white;
+    border: none;
+    padding: 14px;
+    border-radius: 12px;
+    cursor: pointer;
+    margin-top: 4px;
+    transition: 0.3s ease;
+    font-weight: bold;
+}
+
+.auth-box button:hover,
+.auth-box .full-btn:hover {
+    opacity: 0.92;
+}
+
+.auth-link {
+    text-align: center;
+    margin-top: 18px;
+    color: #666;
+}
+
+.auth-link a {
+    color: #0d47a1;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.message {
+    margin-top: 12px;
+    font-size: 14px;
+    text-align: center;
+    color: #ff4f7d;
+}
+
+.success {
+    color: green;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+@media (max-width: 900px) {
+    .dashboard {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .main-card,
+    .side-card {
+        width: 100%;
+        max-width: 500px;
+    }
+
+    .options {
+        grid-template-columns: 1fr;
+    }
+}

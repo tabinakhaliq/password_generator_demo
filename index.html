@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Password Generator Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="light-mode">
+
+    <div class="top-nav">
+        <a href="#" class="logout-btn">Logout</a>
+    </div>
+
+    <div class="dashboard">
+        <div class="card main-card">
+            <h1>Password Generator</h1>
+
+            <div style="display:flex; gap:10px; margin-bottom:10px;">
+                <button type="button" onclick="document.body.className='light-mode';">
+                    Light Mode
+                </button>
+
+                <button type="button" onclick="document.body.className='dark-mode';">
+                    Dark Mode
+                </button>
+            </div>
+
+            <p class="subtext">Generate secure passwords with smart options</p>
+
+            <label for="length">Password Length</label>
+            <input type="number" id="length" min="8" max="32" placeholder="Enter length (8-32)">
+
+            <div class="options">
+                <label><input type="checkbox" id="uppercase"> Uppercase Letters</label>
+                <label><input type="checkbox" id="lowercase"> Lowercase Letters</label>
+                <label><input type="checkbox" id="numbers"> Numbers</label>
+                <label><input type="checkbox" id="symbols"> Symbols</label>
+            </div>
+
+            <button type="button" onclick="generatePassword()">Generate Password</button>
+
+            <label for="generatedPassword">Generated Password</label>
+            <div class="result-box">
+                <input type="password" id="generatedPassword" readonly placeholder="Your password will appear here">
+                <button type="button" class="small-btn" onclick="togglePassword()">Show</button>
+            </div>
+
+            <div class="strength-box">
+                <span>Password Strength:</span>
+                <span id="strengthText">-</span>
+            </div>
+
+            <div class="action-buttons">
+                <button type="button" onclick="copyPassword()">Copy</button>
+                <button type="button" onclick="savePassword()">Save</button>
+            </div>
+        </div>
+
+        <div class="card side-card">
+            <h2>Saved History</h2>
+
+            <input type="text" id="search" placeholder="Search passwords..." onkeyup="searchHistory()">
+
+            <ul id="history" class="history-list"></ul>
+
+            <button type="button" class="danger-btn" onclick="clearHistory()">Clear All History</button>
+            <button type="button" onclick="exportHistory()">Export History</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
